@@ -1,11 +1,11 @@
 /**
- * Conector en vivo para Dashboard Financiero - montenegroxl
+ * Conector en vivo para Dashboard Financiero - ADMON 2026 TAPICERIA
  * Desplegar en Google Apps Script como Aplicación Web:
  *   - Ejecutar como: Yo (propietario de la hoja)
  *   - Quién tiene acceso: Cualquier usuario (el enlace web es privado si no se comparte)
  */
 
-const SPREADSHEET_ID = '1EuemKWrDoIndmYX8Zk0qqwO3xy5oPK2tdc61npR_7l4';
+const SPREADSHEET_ID = '1J8ZwTsfI8OT073KmlQpQJ9n21Y14gXDZwvpcdiCZGqY';
 const TARGET_SHEETS = [
   'BANCO CAMILO',
   'BANCO DAVID V',
