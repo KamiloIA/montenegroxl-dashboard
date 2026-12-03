@@ -169,8 +169,8 @@ const oldYearCheck = 'if (n >= 2020 && n <= 2028) return { year: n, fixed: false
 const newYearCheck = 'if (String(y).length === 2 && n >= 20 && n <= 35) return { year: 2000 + n, fixed: false };\n      if (n >= 2020 && n <= 2028) return { year: n, fixed: false };';
 html = html.replace(oldYearCheck, newYearCheck);
 
-// 9. Inject fresh snapshot data
-html = html.replace('__INITIAL_DATA_JSON__', snapshotJson);
+// 9. Inject fresh snapshot data (function replacer avoids $$ -> $ bug in JS String.replace)
+html = html.replace('__INITIAL_DATA_JSON__', () => snapshotJson);
 
 fs.writeFileSync(outputPath, html, 'utf8');
 console.log('Successfully generated Impeccable index.html:', fs.statSync(outputPath).size, 'bytes');
