@@ -5,46 +5,48 @@
 <meta name="color-scheme" content="light dark">
 <title>Montenegro · Disponibilidad y flujo de caja</title>
 <style>
-:root{color-scheme:light;--bg:#f1f4f8;--panel:#fff;--ink:#14243b;--muted:#4f6076;--line:#dce4ee;--brand:#134b9d;--hero:#152d50;--gain:#087a5b;--loss:#a14132}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0c1625;--panel:#142238;--ink:#f1f5ff;--muted:#b2c1d6;--line:#33445e;--brand:#96beff;--hero:#1b355b;--gain:#65d6af;--loss:#ffab9a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
-header{background:var(--panel);border-bottom:1px solid var(--line)}.bar,main{width:min(1240px,calc(100% - 40px));margin:auto}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}.brand{font-weight:750;letter-spacing:.08em}.bar small{display:block;color:var(--muted);font-weight:500;letter-spacing:0}
-.actions,.filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);color:var(--ink);background:var(--panel);border-radius:8px;padding:8px 12px;min-height:40px}
-button[aria-pressed=true],.primary{background:var(--brand);color:var(--panel);border-color:var(--brand);font-weight:700}button:focus-visible{outline:3px solid var(--gain);outline-offset:3px}button:disabled{opacity:.6;cursor:wait}
-h1{font-size:clamp(27px,4vw,40px);margin:0;letter-spacing:-.035em}h2{font-size:19px;margin:0 0 12px}main{padding:28px 0 40px}
-.summary,.metrics,.charts{display:grid;gap:12px}.summary{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.charts{grid-template-columns:1fr 1fr}
-.panel,.card,.hero{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:16px;min-width:0}
-.hero{margin-top:14px;background:var(--hero);color:white;padding:24px}.hero p{color:#d9e7fb;margin:4px 0 0}.hero strong{font-size:clamp(29px,5vw,50px);display:block;line-height:1.23}
-strong,.amount{font-variant-numeric:tabular-nums}.card strong{font-size:clamp(16px,2vw,22px);display:block;overflow-wrap:anywhere}.card h3{font-size:14px;margin:0 0 4px}
-.muted,small{color:var(--muted)}.negative{color:var(--loss)}section{margin-top:23px}.filter{margin-top:7px}.filter b{margin-right:4px}
-.row{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:8px;align-items:center;margin:9px 0}.bars{display:grid;gap:4px}.track{height:7px;background:var(--bg);border-radius:4px}.track span{display:block;height:100%;border-radius:4px;background:var(--gain)}.track.out span{background:var(--loss)}
-.legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}.legend .in{color:var(--gain)}.legend .out{color:var(--loss)}
-table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}th:first-child{text-align:left}.scroll{overflow:auto}.status{min-height:1.5em;margin:6px 0;color:var(--muted)}
-@media(max-width:950px){.summary{grid-template-columns:repeat(3,minmax(0,1fr))}.charts{grid-template-columns:1fr}}
-@media(max-width:600px){.bar,main{width:calc(100% - 24px)}.bar{align-items:flex-start;flex-direction:column}.summary,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.panel,.card{padding:12px}}
+:root{color-scheme:light;--bg:#edf1f7;--panel:#fff;--panel2:#f5f7fb;--ink:#172235;--muted:#495b73;--line:#d2dbe8;--accent:#a04405;--orange:#ff871b;--blue:#006b9c;--green:#067653;--focus:#005ed1}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0f17;--panel:#131c29;--panel2:#182334;--ink:#f2f6ff;--muted:#a6b5cc;--line:#2a3950;--accent:#ffab5c;--orange:#ff871b;--blue:#39c7fa;--green:#45d8ac;--focus:#86d6ff}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,sans-serif}
+.shell{display:grid;grid-template-columns:186px minmax(0,1fr);max-width:1580px;min-height:100vh;margin:auto}
+.sidebar{border-right:1px solid var(--line);background:var(--panel);padding:16px 12px}.brand{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);padding:11px 9px;border-radius:7px;line-height:1.2;font-size:12px;font-weight:850;letter-spacing:.06em}
+.mark{display:grid;place-items:center;width:30px;height:30px;flex:none;background:var(--orange);color:#201a13;border-radius:6px;font-weight:900;letter-spacing:0}.brand small{display:block;font-size:10px;color:var(--accent);margin-top:3px;letter-spacing:.03em}
+nav{display:grid;gap:4px;margin-top:18px}nav a{color:var(--muted);text-decoration:none;padding:9px 8px;border-radius:6px;font-weight:600}nav a:hover{background:var(--panel2);color:var(--ink)}nav a:first-child{background:var(--orange);color:#21180f}
+main{min-width:0;padding:20px 18px 32px}.bar{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.actions,.filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.actions{flex-shrink:0}
+button{font:inherit;font-size:12px;cursor:pointer;border:1px solid var(--line);color:var(--ink);background:var(--panel2);border-radius:5px;padding:6px 9px;min-height:34px}
+button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:750}.primary{background:var(--orange);color:#20180f;border-color:var(--orange);font-weight:800}button:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}button:disabled{opacity:.65;cursor:wait}
+h1{font-size:clamp(21px,2.6vw,32px);line-height:1.15;margin:0;letter-spacing:-.03em}h2{font-size:14px;line-height:1.25;margin:0 0 10px}.filters{margin:10px 0 14px;border:1px solid var(--line);background:var(--panel);padding:8px 10px;border-radius:7px}.filter b{color:var(--muted);min-width:36px}.filter+.filter{margin-top:6px}
+.balance-grid,.summary,.metrics,.charts{display:grid;gap:8px}.balance-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,5fr)}.summary{grid-template-columns:repeat(5,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:9px}.charts{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.panel,.card,.hero{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:12px}.hero{border-top:3px solid var(--orange);padding-top:10px}.hero h2,.card h3{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 5px}.hero strong{display:block;font-size:clamp(17px,2vw,29px);color:var(--accent);line-height:1.25;overflow-wrap:anywhere}.hero p{font-size:11px;margin:5px 0 0;color:var(--muted)}
+strong,.amount,td{font-variant-numeric:tabular-nums}.card strong{font-size:clamp(15px,1.6vw,22px);line-height:1.25;display:block;overflow-wrap:anywhere}.card small{font-size:11px}.summary .card{border-top:3px solid var(--blue);padding-top:10px}.metrics .card:nth-child(1){border-left:3px solid var(--blue)}.metrics .card:nth-child(2){border-left:3px solid var(--orange)}.metrics .card:nth-child(3){border-left:3px solid var(--green)}
+.muted,small{color:var(--muted)}.negative{color:var(--accent)}section{margin-top:17px}.method{font-size:12px;margin:7px 0 10px}.status{min-height:1.5em;margin:4px 0;color:var(--muted);font-size:12px}.chart-wrap{margin-top:8px}.chart-wrap svg{display:block;width:100%;height:auto}.chart-wrap text{fill:var(--muted);font:11px system-ui,sans-serif}.chart-wrap .gridline{stroke:var(--line);stroke-width:1}.chart-wrap .series-in{stroke:var(--blue);fill:none}.chart-wrap .series-out{stroke:var(--orange);fill:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}.legend .in{color:var(--blue)}.legend .out{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:right;padding:6px 5px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child{text-align:left}thead th{color:var(--muted);background:var(--panel2)}.scroll{overflow:auto}.coverage{font-size:12px}
+@media(max-width:1200px){.shell{grid-template-columns:155px minmax(0,1fr)}.balance-grid{grid-template-columns:1fr}.hero strong{font-size:28px}}
+@media(max-width:930px){.charts{grid-template-columns:1fr}.summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.shell{display:block}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.brand{padding:5px 7px}nav{display:flex;flex-wrap:wrap;margin:0}nav a{font-size:11px;padding:6px}.bar{flex-direction:column;gap:5px}main{padding:15px 12px}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.panel,.card{padding:9px}.metrics .card h3{font-size:10px}}
 </style>
-<header><div class="bar"><div class="brand">MONTENEGRO<small>Administración · Tapicería</small></div><div class="actions"><button id="theme" type="button">Modo oscuro</button><button id="refresh" type="button" class="primary">Actualizar</button></div></div></header>
-<main>
-<h1>Disponibilidad y flujo de caja</h1>
-<p id="status" class="status" role="status"></p>
-<div class="filter" id="years" role="group" aria-label="Año"></div>
-<div class="filter" id="months" role="group" aria-label="Mes"></div>
-<section aria-labelledby="available">
-<div class="hero"><h2 id="available">Disponible consolidado</h2><strong id="grand"></strong><p id="cutoff"></p></div>
-<div id="accounts" class="summary"></div>
+<div class="shell">
+<aside class="sidebar"><div class="brand"><span class="mark" aria-hidden="true">M</span><span>MONTENEGRO<small>ADMINISTRACIÓN</small></span></div>
+<nav aria-label="Secciones del tablero"><a href="#resumen">Resumen</a><a href="#cuentas">Cuentas</a><a href="#flujo">Flujo de caja</a><a href="#mensual">Totales mensuales</a></nav></aside>
+<main id="resumen">
+<header class="bar"><div><h1>Disponibilidad y flujo de caja</h1><p id="status" class="status" role="status"></p></div><div class="actions"><button id="theme" type="button">Modo claro</button><button id="refresh" type="button" class="primary">Actualizar</button></div></header>
+<div class="filters"><div class="filter" id="years" role="group" aria-label="Año"></div><div class="filter" id="months" role="group" aria-label="Mes"></div></div>
+<section id="cuentas" aria-labelledby="balance-title">
+<h2 id="balance-title">Disponibilidad por cuenta</h2>
+<div class="balance-grid"><article class="hero"><h2 id="available">Disponible consolidado</h2><strong id="grand"></strong><p id="cutoff"></p></article><div id="accounts" class="summary"></div></div>
 </section>
-<section aria-labelledby="cashflow"><h2 id="cashflow">Flujo del período</h2><div class="metrics" id="metrics"></div>
+<section id="flujo" aria-labelledby="cashflow"><h2 id="cashflow">Flujo del período</h2><div class="metrics" id="metrics"></div>
 <div class="filter" id="scope" role="group" aria-label="Cuenta para el flujo"></div>
-<p class="muted" id="method"></p>
+<p class="muted method" id="method"></p>
 <div class="charts">
-<div class="panel"><h2>Ingresos y egresos por mes</h2><div class="legend"><span class="in">■ Ingresos</span><span class="out">■ Egresos</span></div><div id="chart" aria-hidden="true"></div></div>
-<div class="panel"><h2>Totales mensuales</h2><div class="scroll"><table><thead><tr><th scope="col">Mes</th><th scope="col">Ingresos</th><th scope="col">Egresos</th><th scope="col">Flujo neto</th></tr></thead><tbody id="totals"></tbody></table></div></div>
+<div class="panel"><h2>Evolución mensual</h2><div class="legend"><span class="in">● Ingresos</span><span class="out">● Egresos</span></div><div id="chart" class="chart-wrap" aria-hidden="true"></div></div>
+<div class="panel" id="mensual"><h2>Totales mensuales</h2><div class="scroll"><table><thead><tr><th scope="col">Mes</th><th scope="col">Ingresos</th><th scope="col">Egresos</th><th scope="col">Flujo neto</th></tr></thead><tbody id="totals"></tbody></table></div></div>
 </div>
 </section>
-<p class="muted" id="coverage"></p>
+<p class="muted coverage" id="coverage"></p>
 </main>
+</div>
 <script id="snapshot" type="application/json">{"version":1,"generatedAt":"2026-12-03T03:30:50.636Z","periods":{"2026-01":{"income":2298430000,"expense":2151816700,"accounts":{"david":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"camilo":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"davivienda":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"fabrica":{"income":2298430000,"expense":2151816700,"balance":237443700,"through":"2026-01-31","calculated":true},"caja":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false}}},"2026-02":{"income":1996616000,"expense":2213766900,"accounts":{"david":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"camilo":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"davivienda":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"fabrica":{"income":1996616000,"expense":2213766900,"balance":20292800,"through":"2026-02-28","calculated":true},"caja":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false}}},"2026-03":{"income":20917880000,"expense":23378485000,"accounts":{"david":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"camilo":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"davivienda":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"fabrica":{"income":16658280000,"expense":16460825000,"balance":217747800,"through":"2026-03-31","calculated":true},"caja":{"income":4259600000,"expense":6917660000,"balance":null,"through":"2026-03-30","calculated":false}}},"2026-04":{"income":20421773600,"expense":18320147000,"accounts":{"david":{"income":1916000000,"expense":2327788800,"balance":-399623900,"through":"2026-04-30","calculated":true},"camilo":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"davivienda":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"fabrica":{"income":15482305000,"expense":13085194600,"balance":2642358200,"through":"2026-04-30","calculated":true},"caja":{"income":3023468600,"expense":2907163600,"balance":null,"through":"2026-04-30","calculated":false}}},"2026-05":{"income":18599903800,"expense":21061015900,"accounts":{"david":{"income":1821569500,"expense":1872543800,"balance":-50974300,"through":"2026-05-30","calculated":true},"camilo":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"davivienda":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"fabrica":{"income":11317549300,"expense":13803812100,"balance":338771000,"through":"2026-05-30","calculated":true},"caja":{"income":5765785000,"expense":5689660000,"balance":192430000,"through":"2026-05-30","calculated":true}}},"2026-06":{"income":24918650900,"expense":24126634000,"accounts":{"david":{"income":1379500000,"expense":1263712700,"balance":115787300,"through":"2026-06-30","calculated":true},"camilo":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"davivienda":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"fabrica":{"income":17372253200,"expense":17438863600,"balance":272160600,"through":"2026-06-30","calculated":true},"caja":{"income":6166897700,"expense":5424057700,"balance":935270000,"through":"2026-06-30","calculated":true}}},"2026-07":{"income":21188929300,"expense":24102955700,"accounts":{"david":{"income":2500000000,"expense":2203368300,"balance":412419000,"through":"2026-07-31","calculated":true},"camilo":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"davivienda":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"fabrica":{"income":11089929300,"expense":13712019000,"balance":-2349929100,"through":"2026-07-31","calculated":true},"caja":{"income":8749000000,"expense":9337568400,"balance":-227568400,"through":"2026-07-31","calculated":true}}},"2026-08":{"income":26542218000,"expense":28777391600,"accounts":{"david":{"income":1435000000,"expense":790987600,"balance":1056431400,"through":"2026-08-29","calculated":true},"camilo":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"davivienda":{"income":0,"expense":0,"balance":null,"through":null,"calculated":false},"fabrica":{"income":17447365300,"expense":19768326300,"balance":-2320961000,"through":"2026-08-31","calculated":true},"caja":{"income":7659852700,"expense":8218077700,"balance":241450000,"through":"2026-08-31","calculated":false}}},"2026-09":{"income":25180815521,"expense":28511651226,"accounts":{"david":{"income":7880901900,"expense":8850456600,"balance":-222323300,"through":"2026-09-30","calculated":true},"camilo":{"income":572500000,"expense":1732100000,"balance":-71200000,"through":"2026-09-26","calculated":false},"davivienda":{"income":572500000,"expense":1732100000,"balance":-71200000,"through":"2026-09-26","calculated":false},"fabrica":{"income":8150058621,"expense":8161225026,"balance":176788933,"through":"2026-09-17","calculated":false},"caja":{"income":8004855000,"expense":8035769600,"balance":210635400,"through":"2026-09-30","calculated":false}}},"2026-10":{"income":28720075100,"expense":30499861796,"accounts":{"david":{"income":11913000000,"expense":12007695200,"balance":-94695200,"through":"2026-10-31","calculated":true},"camilo":{"income":4493500000,"expense":4465005642,"balance":28494358,"through":"2026-10-13","calculated":false},"davivienda":{"income":2967475100,"expense":4536272254,"balance":161003446,"through":"2026-10-26","calculated":false},"fabrica":{"income":0,"expense":0,"balance":176788933,"through":"2026-09-17","calculated":false},"caja":{"income":9696100000,"expense":9840888700,"balance":274176700,"through":"2026-10-31","calculated":false}}},"2026-11":{"income":26148303266,"expense":24867616579,"accounts":{"david":{"income":12343137600,"expense":10821414900,"balance":1521722700,"through":"2026-11-30","calculated":true},"camilo":{"income":0,"expense":0,"balance":28494358,"through":"2026-10-13","calculated":false},"davivienda":{"income":3568580566,"expense":3729163379,"balance":420633,"through":"2026-11-25","calculated":false},"fabrica":{"income":0,"expense":0,"balance":176788933,"through":"2026-09-17","calculated":false},"caja":{"income":10236585100,"expense":10317038300,"balance":193223500,"through":"2026-11-30","calculated":false}}},"2026-12":{"income":2272625780,"expense":2728441000,"accounts":{"david":{"income":2216100000,"expense":2670566000,"balance":1067256700,"through":"2026-12-02","calculated":true},"camilo":{"income":0,"expense":0,"balance":28494358,"through":"2026-10-13","calculated":false},"davivienda":{"income":56525780,"expense":0,"balance":56946413,"through":"2026-12-01","calculated":false},"fabrica":{"income":0,"expense":0,"balance":176788933,"through":"2026-09-17","calculated":false},"caja":{"income":0,"expense":57875000,"balance":135348500,"through":"2026-12-01","calculated":false}}}},"undated":25}</script>
 <script>
 'use strict';
@@ -113,21 +115,47 @@ function render() {
   $('metrics').replaceChildren(card('Ingresos',income),card('Egresos',expense),card('Flujo neto',income-expense));
   $('method').textContent = account ? 'Incluye los traslados de esta cuenta.' : 'Excluye los traslados conciliados entre las cinco cuentas.';
   $('coverage').textContent = data.undated ? data.undated + ' registros con importe quedaron fuera del flujo por fecha inválida, futura o fuera del período de origen.' : '';
-  const max = Math.max(1,...points.flatMap(x => [Math.abs(x.income),x.expense]));
-  $('chart').replaceChildren(...points.map(x => {
-    const row = node('div','','row');
-    const bars = node('div','','bars');
-    for (const [key,value] of [['in',x.income],['out',x.expense]]) {
-      const track = node('div','','track '+key);
-      const fill = node('span','');
-      fill.style.width = (100*Math.abs(value)/max)+'%';
-      track.title = cash(value);
-      track.append(fill);
-      bars.append(track);
-    }
-    row.append(node('span',x.name),bars);
-    return row;
-  }));
+  const width = 650;
+  const left = 63;
+  const right = 628;
+  const top = 14;
+  const bottom = 192;
+  const max = Math.max(1,...points.flatMap(x => [x.income,x.expense]));
+  const min = Math.min(0,...points.map(x => x.income));
+  const y = value => bottom - (value-min)/(max-min)*(bottom-top);
+  const x = index => points.length === 1 ? (left+right)/2 : left+index*(right-left)/(points.length-1);
+  const svgNode = (tag,attrs) => {
+    const element = document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for (const [key,value] of Object.entries(attrs)) element.setAttribute(key,String(value));
+    return element;
+  };
+  const svg = svgNode('svg',{viewBox:'0 0 '+width+' 222'});
+  const compact = new Intl.NumberFormat('es-CO',{notation:'compact',maximumFractionDigits:1});
+  for (let tick=0; tick<=4; tick++) {
+    const value = min+(max-min)*tick/4;
+    const ordinate = y(value);
+    svg.append(svgNode('line',{x1:left-4,x2:right+5,y1:ordinate,y2:ordinate,class:'gridline'}));
+    const label = svgNode('text',{x:left-9,y:ordinate+4,'text-anchor':'end'});
+    label.textContent = compact.format(value/100);
+    svg.append(label);
+  }
+  for (const [key,style] of [['income','series-in'],['expense','series-out']]) {
+    const coordinates = points.map((point,index) => [x(index),y(point[key])]);
+    svg.append(svgNode('polyline',{points:coordinates.map(point => point.join(',')).join(' '),class:style,'stroke-width':2.5}));
+    coordinates.forEach(([cx,cy],index) => {
+      const dot = svgNode('circle',{cx,cy,r:3.5,class:style,'stroke-width':2});
+      const tooltip = svgNode('title',{});
+      tooltip.textContent = points[index].name + ' · ' + cash(points[index][key]);
+      dot.append(tooltip);
+      svg.append(dot);
+    });
+  }
+  points.forEach((point,index) => {
+    const label = svgNode('text',{x:x(index),y:213,'text-anchor':'middle'});
+    label.textContent = point.name;
+    svg.append(label);
+  });
+  $('chart').replaceChildren(svg);
   $('totals').replaceChildren(...points.map(x => {
     const row = node('tr','');
     const label = node('th',x.name);
@@ -140,7 +168,7 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   $('theme').textContent = theme === 'dark' ? 'Modo claro' : 'Modo oscuro';
 }
-let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+let theme = 'dark';
 try { theme = localStorage.getItem('montenegro-summary-theme') || theme; } catch {}
 applyTheme(theme);
 $('theme').addEventListener('click', () => {
