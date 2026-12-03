@@ -675,8 +675,8 @@
           <span class="status-dot"></span>
           <span id="connectionLabel">Snapshot Local (02/12/2026)</span>
         </button>
-        <button class="btn btn-primary btn-sm" id="syncBtn" onclick="syncLive()" title="Actualizar datos desde Google Sheets">
-          ↻ Sincronizar
+        <button class="btn btn-primary btn-sm" id="syncBtn" onclick="syncLive()" title="Actualizar datos en vivo desde Google Drive (ADMON 2026 TAPICERIA)">
+          ↻ Actualizar Drive
         </button>
         <button class="btn btn-sm" onclick="exportFilteredCSV()" title="Descargar movimientos filtrados en CSV">
           ↓ Exportar CSV
@@ -2111,22 +2111,17 @@ function doGet(e) {
 
     async function syncLive() {
       const cfg = loadConfig();
-      if (!cfg.appsScriptUrl && cfg.mode !== 'gviz') {
-        openConfigModal();
-        return;
-      }
-
       const btn = document.getElementById('syncBtn');
       btn.disabled = true;
-      btn.textContent = 'Sincronizando...';
-      setConnectionStatus('pending', 'Sincronizando...');
+      btn.textContent = 'Actualizando...';
+      setConnectionStatus('pending', 'Actualizando...');
 
       try {
         let bundle;
-        if (cfg.mode === 'gviz') {
-          bundle = await fetchFromGviz(cfg.sheetId || INITIAL_SNAPSHOT.spreadsheetId);
-        } else {
+        if (cfg.appsScriptUrl && cfg.mode !== 'gviz') {
           bundle = await fetchFromAppsScript(cfg.appsScriptUrl);
+        } else {
+          bundle = await fetchFromGviz(cfg.sheetId || INITIAL_SNAPSHOT.spreadsheetId);
         }
         state.rawBundle = bundle;
         parseBundle(bundle);
@@ -2135,11 +2130,17 @@ function doGet(e) {
         setConnectionStatus('live', `En Vivo · ${nowStr}`);
         setConfigAlert(`Sincronización exitosa (${state.transactions.length} movimientos cargados).`, 'ok');
       } catch (err) {
-        setConnectionStatus('error', 'Error de conexión (usando caché)');
-        setConfigAlert(`No se pudo sincronizar: ${err.message}`, 'err');
+        if (!cfg.appsScriptUrl) {
+          setConnectionStatus('snapshot', 'Snapshot Local (02/12/2026)');
+          setConfigAlert('Tu hoja es privada en Drive. Conecta Google Apps Script (1 sola vez) para que el botón "Actualizar Drive" funcione en tiempo real desde cualquier navegador.', 'info');
+          openConfigModal();
+        } else {
+          setConnectionStatus('error', 'Error de conexión (usando caché)');
+          setConfigAlert(`No se pudo sincronizar: ${err.message}`, 'err');
+        }
       } finally {
         btn.disabled = false;
-        btn.textContent = '↻ Sincronizar';
+        btn.textContent = '↻ Actualizar Drive';
       }
     }
 
